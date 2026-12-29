@@ -1,7 +1,5 @@
 # React · Next.js · TypeScript: Portfolio Showcase
 
-[![CI](https://github.com/aziz-haddad/react-nextjs-portfolio-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/aziz-haddad/react-nextjs-portfolio-showcase/actions/workflows/ci.yml)
-
 A **Star Wars encyclopedia** built as a portfolio project for job applications. It shows how I
 build, structure, and test a production-style frontend with **React 19, TypeScript, Next.js 16
 (App Router)**, and a layered test suite (**Vitest + React Testing Library + MSW + Playwright**).
