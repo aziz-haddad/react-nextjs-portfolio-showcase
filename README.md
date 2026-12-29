@@ -7,18 +7,9 @@ build, structure, and test a production-style frontend with **React 19, TypeScri
 The data comes from the public [Star Wars API](https://swapi.py4e.com/). You can browse films,
 characters, planets, starships, vehicles, and species, and follow the links between them.
 
+**Live demo:** https://react-nextjs-portfolio-showcase.vercel.app/
+
 ---
-
-## What this project demonstrates
-
-| Area                   | What to look at                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Next.js App Router** | Server Components prefetch data and stream it to Client Components through TanStack Query's `HydrationBoundary`, so pages arrive with data already in the HTML. Also covered: `generateMetadata` for per-page titles, ISR with `revalidate`, `notFound()` returning a real HTTP 404, `error.tsx`, `next/font`, typed `PageProps<'/route/[id]'>`. See [`src/app`](src/app) and [`src/api/server.ts`](src/api/server.ts). |
-| **React + TypeScript** | Generic, type-safe components (`ResourceTable<T>`, `RelatedResourcesEntry<T>` only accepts string keys of `T` as `titleProp`), a query-key factory, and reusable hooks (`useRelatedResources`). Runs under strict TS with `verbatimModuleSyntax`.                                                                                                                                                                       |
-| **Data fetching**      | One set of `queryOptions` shared by server prefetching and client hooks, so both always hit the same cache entry. Also: request deduplication with React `cache`, a typed `ApiError`, and `keepPreviousData` pagination.                                                                                                                                                                                                |
-| **Testing**            | 128 unit/integration tests (≈97% line coverage, thresholds enforced) mock the network with **MSW** instead of mocking modules. 15 **Playwright** E2E scenarios run on desktop and mobile against a production build, including a no-JavaScript check that pages are really server-rendered.                                                                                                                             |
-| **Accessibility**      | Landmarks (`nav`, a single `main`), one `h1` per page, labelled spinners, keyboard-reachable tiles with a visible focus ring, and an `html lang` attribute. Accessible queries (`getByRole`) are used throughout the tests.                                                                                                                                                                                             |
-| **Tooling**            | **Biome** (lint + format + import sorting in one fast tool), Husky + lint-staged pre-commit hooks, a GitHub Actions CI with separate quality and E2E jobs, and `AGENTS.md` files for AI-assisted development.                                                                                                                                                                                                           |
 
 ## Tech stack
 
