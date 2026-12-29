@@ -27,6 +27,7 @@ const PersonDetail = ({ id }: { id: string }) => {
       isPending={isPending}
       isError={isError}
       backLink={{ href: '/people', label: 'People' }}
+      image={{ resource: 'people', id }}
       hiddenProps={['homeworld']}
     >
       <HomeworldEntry url={person?.homeworld} />

@@ -13,6 +13,10 @@ describe('PersonDetail', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders the character picture', async () => {
+    expect(await screen.findByRole('img', { name: 'Luke Skywalker' })).toBeInTheDocument();
+  });
+
   it('renders numeric fields as-is (not as dates)', async () => {
     expect(await screen.findByText('172')).toBeInTheDocument();
     expect(screen.getByText('19BBY')).toBeInTheDocument();

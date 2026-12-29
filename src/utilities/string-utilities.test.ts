@@ -1,4 +1,11 @@
-import { formatDate, getIdFromUrl, getResourcePath, transformKeyToLabel } from './string-utilities';
+import {
+  formatDate,
+  getIdFromUrl,
+  getResourceImageUrl,
+  getResourcePath,
+  IMAGE_BASE_URL,
+  transformKeyToLabel,
+} from './string-utilities';
 
 describe('string utilities', () => {
   describe('getIdFromUrl', () => {
@@ -20,6 +27,12 @@ describe('string utilities', () => {
       expect(getResourcePath('starships', 'https://swapi.dev/api/starships/12/')).toBe(
         '/starships/12'
       );
+    });
+  });
+
+  describe('getResourceImageUrl', () => {
+    it('builds the image URL from the resource type and ID', () => {
+      expect(getResourceImageUrl('planets', '3')).toBe(`${IMAGE_BASE_URL}/planets/3.jpg`);
     });
   });
 

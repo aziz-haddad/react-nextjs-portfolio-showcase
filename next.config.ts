@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // E2E builds against the mock API in a separate folder so they never clobber the real `.next`.
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
+  images: {
+    // Resource pictures (see `IMAGE_BASE_URL` in `src/utilities/string-utilities.ts`).
+    remotePatterns: [
+      new URL(
+        'https://raw.githubusercontent.com/breatheco-de/swapi-images/master/public/images/**'
+      ),
+    ],
+  },
   turbopack: {
     rules: {
       // `import Logo from './logo.svg?react'` → React component (same convention as vite-plugin-svgr,

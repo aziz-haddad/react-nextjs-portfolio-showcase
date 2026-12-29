@@ -42,6 +42,18 @@ describe('ResourceDetails', () => {
     expect(screen.queryByText('desert')).not.toBeInTheDocument();
   });
 
+  it('renders the picture when an image is given', () => {
+    renderWithProviders(<ResourceDetails {...defaults} image={{ resource: 'planets', id: '1' }} />);
+
+    expect(screen.getByRole('img', { name: 'Tatooine' })).toBeInTheDocument();
+  });
+
+  it('renders no picture by default', () => {
+    renderWithProviders(<ResourceDetails {...defaults} />);
+
+    expect(screen.queryByRole('img', { name: 'Tatooine' })).not.toBeInTheDocument();
+  });
+
   it('renders children below the fields', () => {
     renderWithProviders(
       <ResourceDetails {...defaults}>

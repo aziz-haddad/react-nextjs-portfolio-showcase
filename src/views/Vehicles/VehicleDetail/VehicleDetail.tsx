@@ -22,6 +22,7 @@ const VehicleDetail = ({ id }: { id: string }) => {
       isPending={isPending}
       isError={isError}
       backLink={{ href: '/vehicles', label: 'Vehicles' }}
+      image={{ resource: 'vehicles', id }}
     >
       <Flex wrap="wrap" gap="large">
         <RelatedResourcesEntry queries={films} label="Films" resource="films" titleProp="title" />

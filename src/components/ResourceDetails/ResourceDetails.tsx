@@ -5,6 +5,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import DataEntry from '@/components/DataEntry/DataEntry';
+import ResourceImage from '@/components/ResourceImage/ResourceImage';
+import type { ResourceType } from '@/types/resource-type';
 
 const ALWAYS_HIDDEN = ['url', 'name'];
 
@@ -14,6 +16,8 @@ interface ResourceDetailsProps<T> {
   isPending: boolean;
   isError: boolean;
   backLink: { href: string; label: string };
+  /** Shows the resource's picture next to its fields. */
+  image?: { resource: ResourceType; id: string };
   /** Primitive fields not to render generically (e.g. because a child renders them richer). */
   hiddenProps?: (keyof T & string)[];
   children?: ReactNode;
@@ -25,6 +29,7 @@ const ResourceDetails = <T extends object>({
   isPending,
   isError,
   backLink,
+  image,
   hiddenProps = [],
   children,
 }: ResourceDetailsProps<T>) => {
@@ -53,10 +58,13 @@ const ResourceDetails = <T extends object>({
 
       <Typography.Title level={1}>{title}</Typography.Title>
 
-      <Flex wrap="wrap" gap="middle">
-        {entries.map(([key, value]) => (
-          <DataEntry key={key} label={key} value={value as string} />
-        ))}
+      <Flex wrap="wrap" gap="large" align="flex-start">
+        {image && <ResourceImage resource={image.resource} id={image.id} alt={title ?? ''} />}
+        <Flex wrap="wrap" gap="middle" flex="1 1 280px" align="flex-start">
+          {entries.map(([key, value]) => (
+            <DataEntry key={key} label={key} value={value as string} />
+          ))}
+        </Flex>
       </Flex>
 
       {children}

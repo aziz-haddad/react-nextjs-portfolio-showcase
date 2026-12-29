@@ -22,6 +22,7 @@ const PlanetDetail = ({ id }: { id: string }) => {
       isPending={isPending}
       isError={isError}
       backLink={{ href: '/planets', label: 'Planets' }}
+      image={{ resource: 'planets', id }}
     >
       <Flex wrap="wrap" gap="large">
         <RelatedResourcesEntry queries={films} label="Films" resource="films" titleProp="title" />
