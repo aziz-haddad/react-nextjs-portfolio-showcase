@@ -1,4 +1,4 @@
-import type { Vehicle } from '../../types/api/vehicle.ts';
+import type { Vehicle } from '@/types/api/vehicle';
 
 export const vehicles: Vehicle[] = [
   {

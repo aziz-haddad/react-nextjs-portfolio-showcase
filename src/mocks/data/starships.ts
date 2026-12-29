@@ -1,4 +1,4 @@
-import type { Starship } from '../../types/api/starship.ts';
+import type { Starship } from '@/types/api/starship';
 
 export const starships: Starship[] = [
   {

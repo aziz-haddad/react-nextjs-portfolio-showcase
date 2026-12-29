@@ -1,4 +1,4 @@
-import type { Film } from '../../types/api/film.ts';
+import type { Film } from '@/types/api/film';
 
 export const films: Film[] = [
   {
