@@ -23,3 +23,6 @@ export const navigationItems: NavigationItem[] = [
   { key: 'species', label: 'Species', icon: SpeciesIcon },
   { key: 'vehicles', label: 'Vehicles', icon: VehiclesIcon },
 ];
+
+export const getNavigationIcon = (resource: ResourceType) =>
+  navigationItems.find((item) => item.key === resource)?.icon;

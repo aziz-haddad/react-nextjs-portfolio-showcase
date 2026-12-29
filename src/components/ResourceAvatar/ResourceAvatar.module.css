@@ -1,0 +1,17 @@
+.avatar {
+  flex: none;
+  color: var(--ant-color-text-quaternary);
+  background-color: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Some icons have no explicit fill and would render black on the dark avatar. */
+.avatar svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}

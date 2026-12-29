@@ -19,11 +19,11 @@ test.describe('films', () => {
 
   test('sorts films by episode', async ({ page }) => {
     await page.goto('/films');
-    const firstCell = page.getByRole('row').nth(1).getByRole('cell').first();
+    const firstTitle = page.getByRole('row').nth(1).getByRole('link');
 
-    await expect(firstCell).toHaveText('A New Hope');
+    await expect(firstTitle).toHaveText('A New Hope');
     await page.getByRole('columnheader', { name: /episode/i }).click();
-    await expect(firstCell).toHaveText('The Empire Strikes Back');
+    await expect(firstTitle).toHaveText('The Empire Strikes Back');
   });
 });
 
@@ -53,6 +53,22 @@ test.describe('cross-resource navigation', () => {
   });
 });
 
+test.describe('previous/next links', () => {
+  test('step through resources in list order', async ({ page }) => {
+    await page.goto('/starships/12');
+    const pager = page.getByRole('navigation', { name: 'Previous and next' });
+
+    await expect(pager.getByRole('link', { name: /previous/i })).toHaveCount(0);
+    await pager.getByRole('link', { name: /next.*TIE Advanced x1/i }).click();
+    await expect(page).toHaveURL('/starships/22');
+    await expect(page.getByRole('heading', { level: 1, name: 'TIE Advanced x1' })).toBeVisible();
+
+    await expect(pager.getByRole('link', { name: /next/i })).toHaveCount(0);
+    await pager.getByRole('link', { name: /previous.*X-wing/i }).click();
+    await expect(page).toHaveURL('/starships/12');
+  });
+});
+
 test.describe('server rendering', () => {
   test('detail pages are server-rendered with data (no client fetch needed)', async ({
     browser,
@@ -63,6 +79,10 @@ test.describe('server rendering', () => {
     await page.goto('/planets/1');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Tatooine' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /next.*Hoth/i })).toHaveAttribute(
+      'href',
+      '/planets/2'
+    );
     await context.close();
   });
 

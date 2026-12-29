@@ -19,9 +19,26 @@ describe('server data helpers', () => {
   describe('prefetchResource', () => {
     it('dehydrates the detail query under the shared query key', async () => {
       const state = await prefetchResource('films', '1');
+      const detail = state.queries.find(
+        (q) => JSON.stringify(q.queryKey) === JSON.stringify(queryKeys.detail('films', '1'))
+      );
 
-      expect(keysOf(state)).toEqual([queryKeys.detail('films', '1')]);
-      expect(state.queries[0]?.state.data).toMatchObject({ title: 'A New Hope' });
+      expect(detail?.state.data).toMatchObject({ title: 'A New Hope' });
+    });
+
+    it('dehydrates every list page for the previous/next links', async () => {
+      server.use(
+        http.get('*/api/films/', ({ request }) => {
+          const page = Number(new URL(request.url).searchParams.get('page'));
+          return HttpResponse.json({ count: 25, next: null, previous: null, results: [], page });
+        })
+      );
+
+      const state = await prefetchResource('films', '1');
+
+      expect(keysOf(state)).toEqual(
+        expect.arrayContaining([1, 2, 3].map((page) => queryKeys.list('films', page)))
+      );
     });
 
     it('calls notFound() for unknown ids', async () => {
@@ -35,8 +52,16 @@ describe('server data helpers', () => {
 
       const state = await prefetchResource('planets', '1');
 
-      expect(state.queries).toHaveLength(0);
+      expect(keysOf(state)).not.toContainEqual(queryKeys.detail('planets', '1'));
       expect(notFound).not.toHaveBeenCalled();
+    });
+
+    it('still renders the detail when the list cannot be loaded', async () => {
+      server.use(http.get('*/api/planets/', () => new HttpResponse(null, { status: 500 })));
+
+      const state = await prefetchResource('planets', '1');
+
+      expect(keysOf(state)).toEqual([queryKeys.detail('planets', '1')]);
     });
   });
 

@@ -1,0 +1,62 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ant-margin);
+  padding-top: var(--ant-padding-lg);
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.link {
+  display: flex;
+  flex: 0 1 320px;
+  gap: var(--ant-margin-sm);
+  align-items: center;
+  min-width: 0;
+  padding: var(--ant-padding-sm) var(--ant-padding);
+  color: var(--ant-color-text);
+  background-color: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg);
+  transition: border-color var(--ant-motion-duration-mid);
+}
+
+.link:hover {
+  color: var(--ant-color-text);
+  border-color: var(--ant-color-primary);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
+}
+
+/* Keeps "Next" on the right even when there is no previous link. */
+.next {
+  justify-content: flex-end;
+  margin-left: auto;
+  text-align: right;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.caption {
+  font-size: var(--ant-font-size-sm);
+  color: var(--ant-color-text-secondary);
+}
+
+.label {
+  overflow: hidden;
+  color: var(--ant-color-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  .link {
+    flex: 1 1 100%;
+  }
+}

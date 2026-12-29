@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
-import { navigationItems } from '@/components/NavigationBar/navigation-items';
+import { getNavigationIcon } from '@/components/NavigationBar/navigation-items';
 import type { ResourceType } from '@/types/resource-type';
 import { getResourceImageUrl } from '@/utilities/string-utilities';
 
@@ -29,7 +29,7 @@ const ResourceImage = ({ resource, id, alt }: ResourceImageProps) => {
   const src = getResourceImageUrl(resource, id);
   // Keyed by src so navigating to another resource retries instead of keeping the old error.
   const [failedSrc, setFailedSrc] = useState<string>();
-  const Icon = navigationItems.find((item) => item.key === resource)?.icon;
+  const Icon = getNavigationIcon(resource);
 
   return (
     <div className={`${styles.frame} ${styles[SHAPE[resource]]}`}>

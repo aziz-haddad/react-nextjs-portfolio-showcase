@@ -2,19 +2,20 @@
 
 import { Breadcrumb, Flex, Table, type TableColumnsType, Typography } from 'antd';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-import { useResourceList } from '@/api/queries';
+import { PAGE_SIZE, useResourceList } from '@/api/queries';
+import ResourceAvatar from '@/components/ResourceAvatar/ResourceAvatar';
 import type { ResourceType } from '@/types/resource-type';
+import { getIdFromUrl } from '@/utilities/string-utilities';
+
+import styles from './ResourceTable.module.css';
 
 interface ResourceTableProps<T> {
   title: string;
   resource: ResourceType;
   columns: TableColumnsType<T>;
 }
-
-/** SWAPI pages are fixed at 10 items. */
-const PAGE_SIZE = 10;
 
 const ResourceTable = <T extends { url: string }>({
   title,
@@ -23,6 +24,22 @@ const ResourceTable = <T extends { url: string }>({
 }: ResourceTableProps<T>) => {
   const [page, setPage] = useState(1);
   const { data, isPending, isError, isPlaceholderData } = useResourceList<T>(resource, page);
+
+  const columnsWithAvatar = useMemo<TableColumnsType<T>>(
+    () => [
+      {
+        key: 'avatar',
+        title: <span className={styles.visuallyHidden}>Picture</span>,
+        width: 56,
+        render: (_, record) => {
+          const id = getIdFromUrl(record.url);
+          return id && <ResourceAvatar resource={resource} id={id} />;
+        },
+      },
+      ...columns,
+    ],
+    [resource, columns]
+  );
 
   if (isError) {
     return <Typography.Text type="danger">Failed to load {title.toLowerCase()}.</Typography.Text>;
@@ -35,7 +52,7 @@ const ResourceTable = <T extends { url: string }>({
       <Typography.Title level={1}>{title}</Typography.Title>
 
       <Table<T>
-        columns={columns}
+        columns={columnsWithAvatar}
         dataSource={data?.results}
         loading={isPending || isPlaceholderData}
         rowKey="url"

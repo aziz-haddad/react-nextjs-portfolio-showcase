@@ -28,7 +28,8 @@ const FilmDetail = ({ id }: { id: string }) => {
       isPending={isPending}
       isError={isError}
       backLink={{ href: '/films', label: 'Films' }}
-      image={{ resource: 'films', id }}
+      resource="films"
+      id={id}
       hiddenProps={['title', 'opening_crawl']}
     >
       <Flex wrap="wrap" gap="large">

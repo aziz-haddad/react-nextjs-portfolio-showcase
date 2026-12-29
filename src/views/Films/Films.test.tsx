@@ -10,7 +10,7 @@ const getTitlesInOrder = () =>
   screen
     .getAllByRole('row')
     .slice(1)
-    .map((row) => within(row).getAllByRole('cell')[0]?.textContent);
+    .map((row) => within(row).getByRole('link').textContent);
 
 describe('Films', () => {
   it('renders the films with links to their detail page', async () => {

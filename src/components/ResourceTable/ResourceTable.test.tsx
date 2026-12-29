@@ -30,6 +30,16 @@ describe('ResourceTable', () => {
     expect(screen.getByText('Hoth')).toBeInTheDocument();
   });
 
+  it('shows a thumbnail for each row in a labelled avatar column', async () => {
+    const { container } = renderWithProviders(
+      <ResourceTable<Row> title="Planets" resource="planets" columns={columns} />
+    );
+
+    await screen.findByText('Tatooine');
+    expect(screen.getByRole('columnheader', { name: 'Picture' })).toBeInTheDocument();
+    expect(container.querySelectorAll('tbody img')).toHaveLength(2);
+  });
+
   it('hides pagination when everything fits on one page', async () => {
     renderWithProviders(
       <ResourceTable<Row> title="Planets" resource="planets" columns={columns} />

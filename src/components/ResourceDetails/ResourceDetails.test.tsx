@@ -16,6 +16,8 @@ const defaults = {
   isPending: false,
   isError: false,
   backLink: { href: '/planets', label: 'Planets' },
+  resource: 'planets' as const,
+  id: '1',
 };
 
 describe('ResourceDetails', () => {
@@ -42,16 +44,19 @@ describe('ResourceDetails', () => {
     expect(screen.queryByText('desert')).not.toBeInTheDocument();
   });
 
-  it('renders the picture when an image is given', () => {
-    renderWithProviders(<ResourceDetails {...defaults} image={{ resource: 'planets', id: '1' }} />);
+  it('renders the picture', () => {
+    renderWithProviders(<ResourceDetails {...defaults} />);
 
     expect(screen.getByRole('img', { name: 'Tatooine' })).toBeInTheDocument();
   });
 
-  it('renders no picture by default', () => {
+  it('renders previous/next links', async () => {
     renderWithProviders(<ResourceDetails {...defaults} />);
 
-    expect(screen.queryByRole('img', { name: 'Tatooine' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /next.*hoth/i })).toHaveAttribute(
+      'href',
+      '/planets/2'
+    );
   });
 
   it('renders children below the fields', () => {

@@ -23,7 +23,8 @@ const SpeciesDetail = ({ id }: { id: string }) => {
       isPending={isPending}
       isError={isError}
       backLink={{ href: '/species', label: 'Species' }}
-      image={{ resource: 'species', id }}
+      resource="species"
+      id={id}
       hiddenProps={['homeworld']}
     >
       <HomeworldEntry url={species?.homeworld} />

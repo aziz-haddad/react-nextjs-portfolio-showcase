@@ -7,7 +7,7 @@ import { cache } from 'react';
 import type { ResourceType } from '@/types/resource-type';
 
 import { fetchOne, isNotFoundError } from './fetch-resource';
-import { resourceListQueryOptions, resourceQueryOptions } from './queries';
+import { remainingPages, resourceListQueryOptions, resourceQueryOptions } from './queries';
 
 /**
  * Request-scoped fetch, deduplicated with React `cache` so `generateMetadata` and the page
@@ -39,17 +39,34 @@ export const prefetchResourceList = async (resource: ResourceType) => {
   return dehydrate(queryClient);
 };
 
+/** Prefetches every page of a list (used for previous/next links). Failures are skipped. */
+const prefetchAllListPages = async (queryClient: QueryClient, resource: ResourceType) => {
+  const firstPage = await queryClient
+    .fetchQuery(resourceListQueryOptions(resource, 1))
+    .catch(() => undefined);
+  await Promise.all(
+    remainingPages(firstPage?.count).map((page) =>
+      queryClient.prefetchQuery(resourceListQueryOptions(resource, page))
+    )
+  );
+};
+
 /**
- * Seeds the detail query on the server. Unknown IDs render the Next.js 404 page; any other failure
- * is left to the client, which retries and shows an error state.
+ * Seeds the detail query and the full list (for previous/next links) on the server. Unknown IDs
+ * render the Next.js 404 page; any other failure is left to the client, which retries and shows
+ * an error state.
  */
 export const prefetchResource = async (resource: ResourceType, id: string) => {
   const queryClient = new QueryClient();
-  try {
-    const data = await fetchResourceOnce(resource, id);
-    queryClient.setQueryData(resourceQueryOptions(resource, id).queryKey, data);
-  } catch (error) {
-    if (isNotFoundError(error)) notFound();
+  const [detail] = await Promise.allSettled([
+    fetchResourceOnce(resource, id),
+    prefetchAllListPages(queryClient, resource),
+  ]);
+
+  if (detail.status === 'fulfilled') {
+    queryClient.setQueryData(resourceQueryOptions(resource, id).queryKey, detail.value);
+  } else if (isNotFoundError(detail.reason)) {
+    notFound();
   }
   return dehydrate(queryClient);
 };
