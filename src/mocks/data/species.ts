@@ -1,4 +1,4 @@
-import type { Species } from '../../types/api/species.ts';
+import type { Species } from '@/types/api/species';
 
 export const species: Species[] = [
   {

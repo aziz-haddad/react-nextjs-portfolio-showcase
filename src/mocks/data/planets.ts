@@ -1,4 +1,4 @@
-import type { Planet } from '../../types/api/planet.ts';
+import type { Planet } from '@/types/api/planet';
 
 export const planets: Planet[] = [
   {

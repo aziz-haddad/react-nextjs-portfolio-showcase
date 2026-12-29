@@ -1,15 +1,19 @@
-import { filmHandlers } from './handlers/films';
-import { peopleHandlers } from './handlers/people';
-import { planetHandlers } from './handlers/planets';
-import { speciesHandlers } from './handlers/species';
-import { starshipHandlers } from './handlers/starships';
-import { vehicleHandlers } from './handlers/vehicles';
+import { HttpResponse, http } from 'msw';
+
+import { findOne, findPage, isResourceType } from './db';
 
 export const handlers = [
-  ...filmHandlers,
-  ...peopleHandlers,
-  ...planetHandlers,
-  ...starshipHandlers,
-  ...vehicleHandlers,
-  ...speciesHandlers,
+  http.get('*/api/:resource/', ({ params, request }) => {
+    const resource = String(params.resource);
+    if (!isResourceType(resource)) return new HttpResponse(null, { status: 404 });
+
+    const page = Number(new URL(request.url).searchParams.get('page') ?? 1);
+    return HttpResponse.json(findPage(resource, page));
+  }),
+
+  http.get('*/api/:resource/:id/', ({ params }) => {
+    const resource = String(params.resource);
+    const item = isResourceType(resource) ? findOne(resource, String(params.id)) : undefined;
+    return item ? HttpResponse.json(item) : new HttpResponse(null, { status: 404 });
+  }),
 ];

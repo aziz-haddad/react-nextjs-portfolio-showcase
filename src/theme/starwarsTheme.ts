@@ -1,6 +1,6 @@
-import { theme } from 'antd';
+import { type ThemeConfig, theme } from 'antd';
 
-export const starwarsTheme = {
+export const starwarsTheme: ThemeConfig = {
   algorithm: theme.darkAlgorithm,
 
   token: {
@@ -28,7 +28,8 @@ export const starwarsTheme = {
     colorLinkActive: '#FFC300',
 
     // Font
-    fontFamily: "'Orbitron', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+    // Orbitron is self-hosted by next/font (see app/layout.tsx) and exposed as a CSS variable.
+    fontFamily: 'var(--font-orbitron), system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
   },
 
   components: {

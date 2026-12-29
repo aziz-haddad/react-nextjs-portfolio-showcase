@@ -1,0 +1,30 @@
+/*
+ * Global styles are intentionally minimal: typography and colours come from the antd theme
+ * (src/theme/starwarsTheme.ts) so components stay consistent.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg {
+  max-width: 100%;
+}
+
+/* Match the sidebar border on the collapse trigger, which antd renders outside the Sider body. */
+.ant-layout-sider-trigger {
+  border-right: 1px solid var(--ant-color-border);
+}

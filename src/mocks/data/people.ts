@@ -1,4 +1,4 @@
-import type { Person } from '../../types/api/person.ts';
+import type { Person } from '@/types/api/person';
 
 export const people: Person[] = [
   {

@@ -1,8 +1,8 @@
-import { formatDate, getIdFromUrl, transformKeyToLabel } from './string-utilities';
+import { formatDate, getIdFromUrl, getResourcePath, transformKeyToLabel } from './string-utilities';
 
 describe('string utilities', () => {
   describe('getIdFromUrl', () => {
-    it('returns the last path segment from a valid URL with trailing slash', () => {
+    it('returns the last path segment from a URL with trailing slash', () => {
       expect(getIdFromUrl('https://swapi.dev/api/films/1/')).toBe('1');
     });
 
@@ -10,14 +10,30 @@ describe('string utilities', () => {
       expect(getIdFromUrl('https://swapi.dev/api/people/42')).toBe('42');
     });
 
-    it('returns undefined when url is undefined', () => {
-      expect(getIdFromUrl(undefined)).toBeUndefined();
+    it.each([undefined, null, ''])('returns undefined for %o', (value) => {
+      expect(getIdFromUrl(value)).toBeUndefined();
+    });
+  });
+
+  describe('getResourcePath', () => {
+    it('maps a SWAPI URL to an app route', () => {
+      expect(getResourcePath('starships', 'https://swapi.dev/api/starships/12/')).toBe(
+        '/starships/12'
+      );
     });
   });
 
   describe('formatDate', () => {
     it('formats an ISO date to DD.MM.YYYY', () => {
       expect(formatDate('1977-05-25')).toBe('25.05.1977');
+    });
+
+    it('formats an ISO timestamp', () => {
+      expect(formatDate('2014-12-10T14:23:31.880000Z')).toBe('10.12.2014');
+    });
+
+    it.each(['', 'not a date'])('returns a dash for %o', (value) => {
+      expect(formatDate(value)).toBe('-');
     });
   });
 
