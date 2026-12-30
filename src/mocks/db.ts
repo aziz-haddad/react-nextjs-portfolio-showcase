@@ -1,5 +1,5 @@
 import type { PaginatedResponse } from '@/types/paginated-response';
-import type { ResourceType } from '@/types/resource-type';
+import { isResourceType, type ResourceType } from '@/types/resource-type';
 import { getIdFromUrl } from '@/utilities/string-utilities';
 
 import { films } from './data/films';
@@ -19,7 +19,7 @@ export const db: Record<ResourceType, { url: string }[]> = {
   vehicles,
 };
 
-export const isResourceType = (value: string): value is ResourceType => value in db;
+export { isResourceType };
 
 export const findOne = (resource: ResourceType, id: string) =>
   db[resource].find((item) => getIdFromUrl(item.url) === id);

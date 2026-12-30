@@ -4,7 +4,13 @@ import { notFound } from 'next/navigation';
 import { server } from '@/mocks/server';
 
 import { queryKeys } from './queries';
-import { getResourceTitle, prefetchResource, prefetchResourceList } from './server';
+import {
+  getRelatedResources,
+  getResourceIds,
+  getResourceTitle,
+  prefetchResource,
+  prefetchResourceList,
+} from './server';
 
 vi.mock('server-only', () => ({}));
 
@@ -41,6 +47,18 @@ describe('server data helpers', () => {
       );
     });
 
+    it('dehydrates the resources the detail links to, so they render without client requests', async () => {
+      const state = await prefetchResource('people', '1');
+
+      expect(keysOf(state)).toEqual(
+        expect.arrayContaining([
+          queryKeys.detail('planets', '1'),
+          queryKeys.detail('films', '1'),
+          queryKeys.detail('starships', '12'),
+        ])
+      );
+    });
+
     it('calls notFound() for unknown ids', async () => {
       await prefetchResource('films', '999');
 
@@ -61,7 +79,8 @@ describe('server data helpers', () => {
 
       const state = await prefetchResource('planets', '1');
 
-      expect(keysOf(state)).toEqual([queryKeys.detail('planets', '1')]);
+      expect(keysOf(state)).toContainEqual(queryKeys.detail('planets', '1'));
+      expect(keysOf(state)).not.toContainEqual(queryKeys.list('planets', 1));
     });
   });
 
@@ -89,6 +108,55 @@ describe('server data helpers', () => {
 
     it('returns undefined when the resource cannot be loaded', async () => {
       await expect(getResourceTitle('people', '999')).resolves.toBeUndefined();
+    });
+  });
+
+  describe('getResourceIds', () => {
+    it('collects the IDs of every page in list order', async () => {
+      server.use(
+        http.get('*/api/starships/', ({ request }) => {
+          const page = Number(new URL(request.url).searchParams.get('page'));
+          const ids = page === 1 ? Array.from({ length: 10 }, (_, i) => i + 1) : [15, 17];
+          const results = ids.map((id) => ({ url: `https://swapi.dev/api/starships/${id}/` }));
+          return HttpResponse.json({ count: 12, next: null, previous: null, results });
+        })
+      );
+
+      const ids = await getResourceIds('starships');
+
+      expect(ids).toHaveLength(12);
+      expect(ids.slice(-3)).toEqual(['10', '15', '17']);
+    });
+
+    it('returns no IDs when the API is down, so the build falls back to on-demand rendering', async () => {
+      server.use(http.get('*/api/films/', () => new HttpResponse(null, { status: 500 })));
+
+      await expect(getResourceIds('films')).resolves.toEqual([]);
+    });
+  });
+
+  describe('getRelatedResources', () => {
+    it('parses linked SWAPI URLs from single and list fields, ignoring the own URL', () => {
+      expect(
+        getRelatedResources({
+          name: 'Luke Skywalker',
+          homeworld: 'https://swapi.py4e.com/api/planets/1/',
+          films: ['https://swapi.py4e.com/api/films/1/', 'https://swapi.py4e.com/api/films/2/'],
+          vehicles: [],
+          height: '172',
+          url: 'https://swapi.py4e.com/api/people/1/',
+        })
+      ).toEqual([
+        { resource: 'planets', id: '1' },
+        { resource: 'films', id: '1' },
+        { resource: 'films', id: '2' },
+      ]);
+    });
+
+    it('skips null and non-SWAPI values', () => {
+      expect(
+        getRelatedResources({ homeworld: null, link: 'https://example.com/api/unknown/1/' })
+      ).toEqual([]);
     });
   });
 });

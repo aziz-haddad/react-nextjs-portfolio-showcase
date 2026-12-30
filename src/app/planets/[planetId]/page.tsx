@@ -1,10 +1,15 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 
-import { getResourceTitle, prefetchResource } from '@/api/server';
+import { getResourceIds, getResourceTitle, prefetchResource } from '@/api/server';
 import PlanetDetail from '@/views/Planets/PlanetDetail/PlanetDetail';
 
 export const revalidate = 3600;
+
+/** Prerenders every planets page at build time; IDs added later render on first visit (ISR). */
+export async function generateStaticParams() {
+  return (await getResourceIds('planets')).map((planetId) => ({ planetId }));
+}
 
 export async function generateMetadata({
   params,

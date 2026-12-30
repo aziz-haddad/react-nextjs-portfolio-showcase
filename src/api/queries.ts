@@ -6,7 +6,11 @@ import { getIdFromUrl } from '@/utilities/string-utilities';
 
 import { fetchList, fetchOne } from './fetch-resource';
 
-const STALE_TIME = 5 * 60 * 1000;
+/**
+ * SWAPI is a frozen dataset. Pages are cached for up to an hour, so a finite staleTime would make
+ * the browser refetch everything the server already rendered as soon as it hydrates.
+ */
+const STALE_TIME = Number.POSITIVE_INFINITY;
 
 /** SWAPI pages are fixed at 10 items. */
 export const PAGE_SIZE = 10;
